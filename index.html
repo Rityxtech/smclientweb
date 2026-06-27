@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smclient | Under Construction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7e22ce; 
+            --secondary: #3b82f6; 
+            --bg-color: #fafafa;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(126, 34, 206, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(126, 34, 206, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(126, 34, 206, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(126, 34, 206, 0); }
+        }
+        @keyframes statusPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        @keyframes toggleOn {
+            0% { transform: translateX(2px); background: #cbd5e1; }
+            100% { transform: translateX(22px); background: #fff; }
+        }
+        @keyframes toggleOnMobile {
+            0% { transform: translateX(2px); background: #cbd5e1; }
+            100% { transform: translateX(18px); background: #fff; } 
+        }
+        @keyframes bgOn {
+            0% { background: #e2e8f0; }
+            100% { background: var(--secondary); }
+        }
+
+        .animate-fade {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+
+        /* --- DESKTOP LAYOUT --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Premium Floating Header */
+        header {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            padding: 15px 30px;
+            margin: 20px auto;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .header-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+            background: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            animation: statusPulse 2s infinite;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 80px 0;
+        }
+        
+        /* New Bigger Headline */
+        .hero h1 {
+            font-size: 72px;
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            color: var(--text-dark);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        .waitlist-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .waitlist-form input {
+            flex: 1;
+            padding: 18px 24px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .waitlist-form input:focus { border-color: var(--secondary); }
+        .waitlist-form button {
+            padding: 18px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* UI Showcase */
+        .ui-showcase {
+            margin: 60px auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 700px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+        .ui-header {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .toggle-row:last-child { border: none; }
+        .toggle-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .icon-green { background: #dcfce7; color: #16a34a; }
+        .icon-purple { background: #f3e8ff; color: #9333ea; }
+        .icon-blue { background: #dbeafe; color: #2563eb; }
+        .icon-yellow { background: #fef08a; color: #ca8a04; }
+        .toggle-text h4 { font-size: 18px; margin-bottom: 4px; }
+        .toggle-text p { font-size: 13px; color: var(--text-light); }
+        
+        .switch {
+            width: 50px;
+            height: 28px;
+            background: #e2e8f0;
+            border-radius: 50px;
+            position: relative;
+            animation: bgOn 0.5s forwards;
+            animation-delay: 1.2s;
+        }
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            animation: toggleOn 0.5s forwards;
+            animation-delay: 1.2s;
+        }
+        .switch.delay-alt { animation-delay: 1.7s; }
+        .switch.delay-alt::after { animation-delay: 1.7s; }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 80px 0;
+        }
+        .bento-card {
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .col-span-2 { grid-column: span 2; }
+        .bento-card h3 { font-size: 24px; margin-bottom: 12px; color: var(--primary); }
+        .bento-card p { color: var(--text-light); font-size: 16px; line-height: 1.5; }
+
+        /* Pricing Banner */
+        .pricing-banner {
+            background: #0f172a;
+            color: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-banner h2 { font-size: 40px; margin-bottom: 16px; position: relative; z-index: 1; }
+        .pricing-banner h2 span { color: #60a5fa; }
+        .pricing-banner p { font-size: 18px; color: #94a3b8; max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* --- 📱 STRICT MOBILE OVERHAUL (Max 10px spacing) --- */
+        @media (max-width: 768px) {
+            .container { padding: 0 10px; }
+            
+            /* Header Mobile */
+            header { 
+                padding: 10px; 
+                margin: 10px; 
+                top: 10px;
+                border-radius: 12px;
+            }
+            .logo { font-size: 20px; }
+            .header-status { 
+                padding: 6px 10px; 
+                font-size: 11px; 
+                gap: 6px;
+            }
+            .status-dot { width: 8px; height: 8px; }
+
+            /* Hero scaling - HUGE mobile title */
+            .hero { padding: 20px 0 10px 0; }
+            
+            .hero h1 { 
+                font-size: 44px; /* Massive on mobile */
+                margin-bottom: 10px; 
+                letter-spacing: -1px; 
+                line-height: 1.1;
+                padding: 0 5px;
+            }
+            .hero h2 {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            .hero p { 
+                font-size: 14px; 
+                margin-bottom: 10px; /* Reduced gap */
+                padding: 0 10px;
+                line-height: 1.4;
+            }
+
+            /* Waitlist Form Mobile */
+            .waitlist-form { 
+                flex-direction: column; 
+                gap: 10px; 
+                padding: 0 10px; 
+            }
+            .waitlist-form input { 
+                padding: 10px; 
+                border-radius: 8px; 
+                font-size: 14px; 
+            }
+            .waitlist-form button { 
+                padding: 10px; 
+                border-radius: 8px; 
+                font-size: 14px; 
+            }
+
+            /* UI Showcase Mobile (Strict 10px padding) */
+            .ui-showcase { 
+                padding: 10px; 
+                margin: 20px 10px; 
+                border-radius: 12px; 
+            }
+            .ui-header { 
+                margin-bottom: 10px; 
+                font-size: 11px; 
+                padding-left: 5px;
+            }
+            .toggle-row { padding: 10px 5px; }
+            .toggle-info { gap: 10px; }
+            .icon-box { 
+                width: 30px; 
+                height: 30px; 
+                font-size: 14px; 
+                border-radius: 8px; 
+            }
+            .toggle-text h4 { font-size: 14px; margin-bottom: 2px; }
+            .toggle-text p { font-size: 11px; line-height: 1.2; }
+            
+            /* Resize CSS Switch for mobile */
+            .switch { width: 40px; height: 22px; }
+            .switch::after { 
+                width: 16px; 
+                height: 16px; 
+                animation: toggleOnMobile 0.5s forwards; 
+            }
+            .switch.delay-alt::after { animation: toggleOnMobile 0.5s forwards; }
+
+            /* Bento Grid Mobile (Strict 10px gap & padding) */
+            .bento-grid { 
+                grid-template-columns: 1fr; 
+                gap: 10px; 
+                margin: 20px 10px; 
+            }
+            .col-span-2 { grid-column: span 1; }
+            .bento-card { 
+                padding: 10px; 
+                border-radius: 12px; 
+            }
+            .bento-card h3 { font-size: 16px; margin-bottom: 5px; }
+            .bento-card p { font-size: 13px; line-height: 1.4; }
+
+            /* Pricing Banner Mobile (Strict 10px padding) */
+            .pricing-banner { 
+                padding: 10px; 
+                margin: 20px 10px; 
+                border-radius: 12px; 
+            }
+            .pricing-banner h2 { font-size: 22px; margin-bottom: 5px; line-height: 1.2; }
+            .pricing-banner p { font-size: 13px; }
+
+            footer { 
+                padding: 10px 0; 
+                margin-top: 10px; 
+                font-size: 11px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Premium Floating Header -->
+    <header class="animate-fade">
+        <div class="logo">Smclient</div>
+        <div class="header-status">
+            <div class="status-dot"></div>
+            Building
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1 class="animate-fade delay-1">We are in the lab cooking something <br><span>massive.</span></h1>
+            
+            <h2 class="animate-fade delay-2">The Ultimate AI Sales Team You Actually Control.</h2>
+            
+            <p class="animate-fade delay-2">
+                Deploy a fully trained bot for WhatsApp, Telegram, or your Website in minutes. Take payments, negotiate deals, and reply to DMs 24/7.
+            </p>
+            
+            <form class="waitlist-form animate-fade delay-3" onsubmit="event.preventDefault(); alert('Boom! You are on the list.');">
+                <input type="email" placeholder="Enter email for early access" required>
+                <button type="submit">Join the Waitlist</button>
+            </form>
+        </section>
+
+        <!-- UI Showcase mimicking the App image -->
+        <section class="ui-showcase animate-fade delay-3">
+            <div class="ui-header">AI Capabilities Preview</div>
+            
+            <div class="toggle-row">
+                <div class="toggle-info">
+                    <div class="icon-box icon-green">💵</div>
+                    <div class="toggle-text">
+                        <h4>AI Close Sales</h4>
+                        <p>Sends payment links automatically in chat.</p>
+                    </div>
+                </div>
+                <div class="switch"></div>
+            </div>
+
+            <div class="toggle-row">
+                <div class="toggle-info">
+                    <div class="icon-box icon-purple">🤝</div>
+                    <div class="toggle-text">
+                        <h4>AI Haggling</h4>
+                        <p>Negotiates prices based on your set limits.</p>
+                    </div>
+                </div>
+                <div class="switch delay-alt"></div>
+            </div>
+
+            <div class="toggle-row">
+                <div class="toggle-info">
+                    <div class="icon-box icon-blue">🛒</div>
+                    <div class="toggle-text">
+                        <h4>AI Upsell</h4>
+                        <p>Pitches add-ons during checkout naturally.</p>
+                    </div>
+                </div>
+                <div class="switch"></div>
+            </div>
+
+            <div class="toggle-row">
+                <div class="toggle-info">
+                    <div class="icon-box icon-yellow">⭐</div>
+                    <div class="toggle-text">
+                        <h4>AI Review Manager</h4>
+                        <p>Asks for reviews & routes negative feedback.</p>
+                    </div>
+                </div>
+                <div class="switch delay-alt"></div>
+            </div>
+        </section>
+
+        <!-- Bento Grid Features -->
+        <section class="bento-grid">
+            <div class="bento-card col-span-2 animate-fade">
+                <h3>📱 Omnichannel Dominance</h3>
+                <p>Deploy your trained AI across <strong>WhatsApp, Telegram, and your custom Website</strong> simultaneously. Manage every conversation from one central inbox in the Smclient app.</p>
+            </div>
+            <div class="bento-card animate-fade delay-1">
+                <h3>🧠 Train it Yourself</h3>
+                <p>No code required. Just upload your PDFs, business info, or FAQs right in the app, and watch your bot become an expert instantly.</p>
+            </div>
+            <div class="bento-card animate-fade delay-2">
+                <h3>🧾 Smart Invoicing</h3>
+                <p>Don't just chat. Let the AI automatically generate PDFs and send balance reminders to clients.</p>
+            </div>
+            <div class="bento-card col-span-2 animate-fade delay-3">
+                <h3>🛡️ Auto Human-Handoff</h3>
+                <p>Smclient reads the room. If a customer's sentiment turns angry or confused, the AI instantly mutes itself and alerts you to take over.</p>
+            </div>
+        </section>
+
+        <!-- Pricing Promise Banner -->
+        <section class="pricing-banner animate-fade">
+            <h2>Enterprise AI. <span>Bootstrapper Pricing.</span></h2>
+            <p>Expect shockingly low prices and a completely risk-free <strong>Trial Plan</strong> so you can see the magic yourself.</p>
+        </section>
+
+        <footer>
+            © 2024 Smclient. Currently under construction. All rights reserved.
+        </footer>
+    </div>
+
+</body>
+</html>
